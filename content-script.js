@@ -292,7 +292,7 @@
         );
       }
 
-      if (Number.isFinite(state.bestScore) && state.bestScore > 0 && !state.accepted) {
+      if (Number.isFinite(state.bestScore) && state.attempts > 0 && !state.accepted) {
         badges.appendChild(createBadge(`${state.bestScore}分`, "score", `最高分：${state.bestScore}`));
       }
 
