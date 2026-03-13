@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="zh-CN" style="position: fixed; width: 100%; overflow: hidden; ">
+
+<head>
+    
+    <title>个人刷题数据</title>
+    <meta charset="utf-8">
+<meta content="IE=edge" http-equiv="X-UA-Compatible">
+<meta name="viewport" content="width=1200">
+<link href="/Public/static/cdnjs/layui/css/layui.css" rel="stylesheet">
+<link href="/Public/static/cdnjs/semantic-ui/2.4.1/semantic.css" rel="stylesheet">
+<link href="/Public/static/self/tomorrow.css" rel="stylesheet">
+<link href="/Public/static/self/mathjax.css" rel="stylesheet">
+<link href="/Public/static/self/style.css" rel="stylesheet">
+<link href="/Public/css/jquery.datatables.min.css" rel="stylesheet">
+<script>
+  var _hmt = _hmt || [];
+  (function() {
+    var hm = document.createElement("script");
+    hm.src = "https://hm.baidu.com/hm.js?52b314b9a24d899e6427360feba551a2";
+    var s = document.getElementsByTagName("script")[0]; 
+    s.parentNode.insertBefore(hm, s);
+  })();
+</script>
+<script src="/Public/js/unicourse.js"></script>
+
+
+    <script src="/Public/static/cdnjs/jquery/3.3.1/jquery.min.js"></script>
+    <script src="/Public/static/cdnjs/layui/layui.js"></script>
+    <script src="/Public/static/cdnjs/semantic-ui/2.4.1/semantic.js"></script>
+    <style>
+        .ui.statistics {
+            width: 100%;
+        }
+
+        .statistic {
+            width: calc(100% / 3 - 3em);
+        }
+
+        .statistic .icon {
+            font-size: 0.7em;
+            display: inline-block;
+            vertical-align: top;
+            padding-top: 2px;
+        }
+
+        .statistic .label {
+            padding-top: 15px;
+            font-size: 1.4em !important;
+            font-weight: normal !important;
+        }
+
+        a.flippage {
+            cursor: pointer;
+            text-decoration-line: none;
+            text-decoration: none;
+        }
+
+        .flippage {
+            float: left;
+            width: 60px;
+            height: 18px;
+            line-height: 18px;
+            text-decoration-line: none;
+            text-decoration: none;
+        }
+
+        /* a.flippage {
+            cursor: pointer;
+            text-decoration-line: none;
+            text-decoration: none;
+        }
+
+        .flippage {
+            float: left;
+            width: 60px;
+            height: 18px;
+            line-height: 18px;
+            text-decoration-line: none;
+            text-decoration: none;
+        }
+
+        .dotted {
+            border: 4px dotted #999;
+        }
+
+        a {
+            outline: none;
+        } */
+    </style>
+</head>
+
+<body style="position: relative; margin-top: 49px; height: calc(100% - 49px); overflow-y: overlay; ">
+    <div class="ui fixed borderless menu" style="position: fixed; height: 49px; ">
+  <div class="ui container">
+    <a class="header item" href="/"><span
+        style="font-family: 'Exo 2'; font-size: 1.5em; font-weight: 600; ">YOJ2.0</span></a>
+    <a class="item" href="/index.php/index/index/index.html"><i class="home icon"></i> 首页</a>
+    <a class="item" href="/index.php/index/problem/index.html"><i class="list icon"></i> 题库</a>
+    <!-- <a class="item" href="/class"><i class="comments icon"></i> 班级</a> -->
+    <a class="item" href="/index.php/index/contest/index.html"><i class="calendar icon"></i> 考试</a>
+    <a class="item" href="/index.php/index/submissions/index.html"><i class="tasks icon"></i> 评测</a>
+    <a class="item" href="/index.php/index/rank/index.html"><i class="signal icon"></i> 排名</a>
+    
+        <div class="ui simple dropdown item"><a href="/index.php/index/course/index.html" style="color: inherit; "><i class="building  icon"></i> 课程
+       <i class="dropdown icon"></i>
+      </a>
+      <div class="menu"><a href="/index.php/index/course/index.html" style="color: inherit; ">
+        </a>
+        <a class="item" href="/index.php/index/course/detail.html"><i class="book icon"></i>2024程序设计荣誉课程</a><a class="item" href="/index.php/index/course/detail.html"><i class="book icon"></i>2024 程设——面向对象</a><a class="item" href="/index.php/index/course/detail.html"><i class="book icon"></i>2024-2025春季离散数学荣誉课程</a><a class="item" href="/index.php/index/course/detail.html"><i class="book icon"></i>（2025）数据结构与算法荣誉课程I</a><a class="item" href="/index.php/index/course/detail.html"><i class="book icon"></i>数据结构与算法 II 荣誉课程</a>        <li class="divider"></li>
+        <a class="item" href="/index.php/index/course/index.html"><i class="rocket icon"></i>全部课程</a>
+      </div>
+    </div>
+        <!-- <a class="item" href="/ranklist"><i class="signal icon"></i> 排名</a>
+            <a class="item" href="/discussion/global"><i class="comments icon"></i> 讨论</a>
+            <a class="item" href="/help"><i class="help circle icon"></i> 帮助</a> -->
+    <!-- <% if (typeof contest !== 'undefined' && contest && contest.id) { %>
+              <a id="back_to_contest" class="item" href="<%= syzoj.utils.makeUrl(['contest', contest.id]) %>"><i class="arrow left icon"></i> 返回考试</a>
+            <% } %> -->
+    <div class="right menu">
+      <!-- <% if (user) { %> -->
+      <!-- <a href="<%= syzoj.utils.makeUrl(['user', user.id]) %>" style="color: inherit; ">
+              <div class="ui simple dropdown item">
+                <div class="menu">
+                  <a class="item" href="<%= syzoj.utils.makeUrl(['user', user.id, 'edit']) %>"><i class="edit icon"></i>修改资料</a>
+                  
+                    <a class="item" href="<%= syzoj.utils.makeUrl(['admin', 'info']) %>"><i class="settings icon"></i>后台管理</a>
+                  <a class="item" href-post="<%= syzoj.utils.makeUrl(['logout'], { url: req.originalUrl }) %>"><i class="power icon"></i>注销</a>
+                </div>
+              </div>
+              </a> -->
+      <!-- <% } else { %> -->
+      <div class="item">
+        <span>
+          
+        </span>
+       
+       
+
+        
+        
+                 <!-- <a></a> -->
+                 <div class="right menu">
+                  <a href="/index.php/index/user/detail.html" style="color: inherit; ">
+                    完成题目数：284 &nbsp 排名：29                  </a>
+                 </div>
+        <!-- <a href="/index.php/index/login/logout.html"></a> -->
+        <!-- <a class="ui primary button" style="margin-right: 0.5em; " href="/index.php/index/index/stats.html">
+            查看排名
+          </a>
+          <a class="ui primary button" style="margin-right: 0.5em; " href="/index.php/index/index/editpsw.html">
+            修改密码
+          </a>
+          <a class="ui primary button" style="margin-right: 0.5em; " href="/index.php/index/login/logout.html">
+            注销
+          </a> -->
+
+        <div class="right menu">
+
+          <a href="/index.php/index/user/detail.html" style="color: inherit; ">
+          </a>
+          <div class="ui simple dropdown item"><a href="/index.php/index/user/detail.html" style="color: inherit; ">
+            谢远恺 <i class="dropdown icon"></i>
+            </a>
+            <div class="menu"><a href="/index.php/index/user/detail.html" style="color: inherit; ">
+              </a>
+
+
+              
+              
+              <a class="item" href="/index.php/index/user/detail.html"><i class="edit icon"></i>我的数据</a>
+
+              <a class="item" href="/index.php/index/user/edit.html"><i class="settings icon"></i>修改资料</a>
+              
+              <a class="item" href="/index.php/index/user/editpsw.html"><i class="settings icon"></i>修改密码</a>
+
+              <a class="item" href="/index.php/index/login/logout.html"><i class="power icon"></i>退出登录</a>
+            </div>
+          </div>
+
+
+        </div>
+        
+      </div>
+      <!-- <% } %> -->
+    </div>
+  </div>
+</div>
+
+
+    <div style="margin-top: 28px; ">
+        <div class="ui main container">
+
+            <input type="hidden" value="2024201524" id="uidhelp" />
+            <div class="padding">
+                <div class="ui grid">
+                    <div class="row">
+                        <div class="five wide column">
+                            <div class="ui card" style="width: 100%; " id="user_card">
+                                <div class="blurring dimmable image" id="avatar_container">
+                                    <img style="height:314.9px;width:314.9px; "
+                                        src="/Public/img/timg.jfif">
+                                </div>
+                                <div class="content">
+                                    <!-- <div class="header"> 谢远恺 </div> -->
+                                    <div class='header'>谢远恺</div>
+                                    <!-- <div class="meta">
+                                    <a class="group">管理员</a>
+                                </div> -->
+                                </div>
+                                <div class="extra content">
+                                    <i class="user icon"></i>昵称 Kevin Shelton                                </div>
+                                <div class="extra content">
+                                    <a href="/index.php/index/submissions/index.html"><i class="check icon"></i>通过 284 题</a>
+                                </div>
+                                <div class="extra content">
+                                    <a href="/index.php/index/rank/index.html"><i class="signal icon"></i>排名 29 </a>
+                                </div>
+                                <div class="extra content">
+                                    <i class="calendar icon"></i>头像功能，敬请期待...
+                                </div>
+                                <!-- <div class="extra content">
+                                    <div class="ui center aligned vertical segment" style="padding-top: 9px; ">
+                                        <input type="file" id="answer" name="answer">
+                                    </div>
+                                </div> -->
+                            </div>
+
+                        </div>
+                        <div class="eleven wide column">
+                            <div class="ui grid">
+                                <div class="row">
+                                    <div class="sixteen wide column">
+                                        <div class="ui grid">
+                                            <div class="eight wide column">
+                                                <div class="ui grid">
+                                                    <div class="row">
+                                                        <div class="column">
+                                                            <h4 class="ui top attached block header">用户名</h4>
+                                                            <div class="ui bottom attached segment">2024201524</div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="row">
+                                                        <div class="column">
+                                                            <h4 class="ui top attached block header">姓名</h4>
+                                                            <div class="ui bottom attached segment">谢远恺</div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="row">
+                                                        <div class="column">
+                                                            <h4 class="ui top attached block header">个性签名</h4>
+                                                            <div class="ui bottom attached segment">
+                                                                <div style="position: relative; overflow: hidden; ">
+                                                                    <p>吹牛逼呢？</p>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="column">
+                                                            <h4 class="ui top attached block header">通过的题目&nbsp&nbsp<a href="/index.php/index/user/index/uid/2024201524.html">详情</a></h4>
+                                                            <div class="ui bottom attached segment">
+                                                                <a
+                                                                        href="/index.php/index/problem/detail/pno/1.html">
+                                                                        1                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/2.html">
+                                                                        2                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/3.html">
+                                                                        3                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/4.html">
+                                                                        4                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/5.html">
+                                                                        5                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/6.html">
+                                                                        6                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/7.html">
+                                                                        7                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/8.html">
+                                                                        8                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/9.html">
+                                                                        9                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/10.html">
+                                                                        10                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/87.html">
+                                                                        87                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/88.html">
+                                                                        88                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/89.html">
+                                                                        89                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/111.html">
+                                                                        111                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/112.html">
+                                                                        112                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/113.html">
+                                                                        113                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/117.html">
+                                                                        117                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/118.html">
+                                                                        118                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/119.html">
+                                                                        119                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/120.html">
+                                                                        120                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/121.html">
+                                                                        121                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/122.html">
+                                                                        122                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/123.html">
+                                                                        123                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/128.html">
+                                                                        128                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/130.html">
+                                                                        130                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/134.html">
+                                                                        134                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/135.html">
+                                                                        135                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/139.html">
+                                                                        139                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/144.html">
+                                                                        144                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/147.html">
+                                                                        147                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/149.html">
+                                                                        149                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/150.html">
+                                                                        150                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/151.html">
+                                                                        151                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/153.html">
+                                                                        153                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/154.html">
+                                                                        154                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/155.html">
+                                                                        155                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/159.html">
+                                                                        159                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/160.html">
+                                                                        160                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/162.html">
+                                                                        162                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/170.html">
+                                                                        170                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/171.html">
+                                                                        171                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/173.html">
+                                                                        173                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/175.html">
+                                                                        175                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/178.html">
+                                                                        178                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/179.html">
+                                                                        179                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/180.html">
+                                                                        180                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/182.html">
+                                                                        182                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/184.html">
+                                                                        184                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/186.html">
+                                                                        186                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/187.html">
+                                                                        187                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/191.html">
+                                                                        191                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/192.html">
+                                                                        192                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/238.html">
+                                                                        238                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/239.html">
+                                                                        239                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/245.html">
+                                                                        245                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/255.html">
+                                                                        255                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/256.html">
+                                                                        256                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/257.html">
+                                                                        257                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/260.html">
+                                                                        260                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/261.html">
+                                                                        261                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/266.html">
+                                                                        266                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/268.html">
+                                                                        268                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/269.html">
+                                                                        269                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/270.html">
+                                                                        270                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/271.html">
+                                                                        271                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/278.html">
+                                                                        278                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/287.html">
+                                                                        287                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/288.html">
+                                                                        288                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/289.html">
+                                                                        289                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/290.html">
+                                                                        290                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/291.html">
+                                                                        291                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/292.html">
+                                                                        292                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/293.html">
+                                                                        293                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/294.html">
+                                                                        294                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/295.html">
+                                                                        295                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/296.html">
+                                                                        296                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/297.html">
+                                                                        297                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/298.html">
+                                                                        298                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/299.html">
+                                                                        299                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/300.html">
+                                                                        300                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/303.html">
+                                                                        303                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/304.html">
+                                                                        304                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/306.html">
+                                                                        306                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/307.html">
+                                                                        307                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/308.html">
+                                                                        308                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/309.html">
+                                                                        309                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/310.html">
+                                                                        310                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/338.html">
+                                                                        338                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/344.html">
+                                                                        344                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/346.html">
+                                                                        346                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/350.html">
+                                                                        350                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/352.html">
+                                                                        352                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/399.html">
+                                                                        399                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/409.html">
+                                                                        409                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/411.html">
+                                                                        411                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/413.html">
+                                                                        413                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/421.html">
+                                                                        421                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/426.html">
+                                                                        426                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/437.html">
+                                                                        437                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/441.html">
+                                                                        441                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/442.html">
+                                                                        442                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/443.html">
+                                                                        443                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/445.html">
+                                                                        445                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/446.html">
+                                                                        446                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/447.html">
+                                                                        447                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/448.html">
+                                                                        448                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/449.html">
+                                                                        449                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/452.html">
+                                                                        452                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/453.html">
+                                                                        453                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/456.html">
+                                                                        456                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/460.html">
+                                                                        460                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/461.html">
+                                                                        461                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/476.html">
+                                                                        476                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/483.html">
+                                                                        483                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/486.html">
+                                                                        486                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/505.html">
+                                                                        505                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/506.html">
+                                                                        506                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/513.html">
+                                                                        513                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/604.html">
+                                                                        604                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/605.html">
+                                                                        605                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/606.html">
+                                                                        606                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/607.html">
+                                                                        607                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/618.html">
+                                                                        618                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/619.html">
+                                                                        619                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/620.html">
+                                                                        620                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/621.html">
+                                                                        621                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/622.html">
+                                                                        622                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/623.html">
+                                                                        623                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/624.html">
+                                                                        624                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/625.html">
+                                                                        625                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/636.html">
+                                                                        636                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/638.html">
+                                                                        638                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/642.html">
+                                                                        642                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/643.html">
+                                                                        643                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/644.html">
+                                                                        644                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/647.html">
+                                                                        647                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/648.html">
+                                                                        648                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/652.html">
+                                                                        652                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/653.html">
+                                                                        653                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/661.html">
+                                                                        661                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/667.html">
+                                                                        667                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/668.html">
+                                                                        668                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/680.html">
+                                                                        680                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/784.html">
+                                                                        784                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/786.html">
+                                                                        786                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/787.html">
+                                                                        787                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/788.html">
+                                                                        788                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/789.html">
+                                                                        789                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/803.html">
+                                                                        803                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/813.html">
+                                                                        813                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/815.html">
+                                                                        815                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/828.html">
+                                                                        828                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/829.html">
+                                                                        829                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/858.html">
+                                                                        858                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/909.html">
+                                                                        909                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/910.html">
+                                                                        910                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/911.html">
+                                                                        911                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/944.html">
+                                                                        944                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/945.html">
+                                                                        945                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/946.html">
+                                                                        946                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/947.html">
+                                                                        947                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/948.html">
+                                                                        948                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/949.html">
+                                                                        949                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/951.html">
+                                                                        951                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/952.html">
+                                                                        952                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/953.html">
+                                                                        953                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/954.html">
+                                                                        954                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/955.html">
+                                                                        955                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/956.html">
+                                                                        956                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/957.html">
+                                                                        957                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/958.html">
+                                                                        958                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/961.html">
+                                                                        961                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/962.html">
+                                                                        962                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/963.html">
+                                                                        963                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/964.html">
+                                                                        964                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/965.html">
+                                                                        965                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/966.html">
+                                                                        966                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/967.html">
+                                                                        967                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/969.html">
+                                                                        969                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/971.html">
+                                                                        971                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/972.html">
+                                                                        972                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/973.html">
+                                                                        973                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/974.html">
+                                                                        974                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/975.html">
+                                                                        975                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/976.html">
+                                                                        976                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/977.html">
+                                                                        977                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/979.html">
+                                                                        979                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/980.html">
+                                                                        980                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/982.html">
+                                                                        982                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/983.html">
+                                                                        983                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/989.html">
+                                                                        989                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/990.html">
+                                                                        990                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/991.html">
+                                                                        991                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/994.html">
+                                                                        994                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/995.html">
+                                                                        995                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/999.html">
+                                                                        999                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1000.html">
+                                                                        1000                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1001.html">
+                                                                        1001                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1002.html">
+                                                                        1002                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1003.html">
+                                                                        1003                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1004.html">
+                                                                        1004                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1005.html">
+                                                                        1005                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1006.html">
+                                                                        1006                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1007.html">
+                                                                        1007                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1008.html">
+                                                                        1008                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1010.html">
+                                                                        1010                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1011.html">
+                                                                        1011                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1012.html">
+                                                                        1012                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1013.html">
+                                                                        1013                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1014.html">
+                                                                        1014                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1053.html">
+                                                                        1053                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1054.html">
+                                                                        1054                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1076.html">
+                                                                        1076                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1077.html">
+                                                                        1077                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1078.html">
+                                                                        1078                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1105.html">
+                                                                        1105                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1164.html">
+                                                                        1164                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1165.html">
+                                                                        1165                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1166.html">
+                                                                        1166                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1167.html">
+                                                                        1167                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1168.html">
+                                                                        1168                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1194.html">
+                                                                        1194                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1195.html">
+                                                                        1195                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1198.html">
+                                                                        1198                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1199.html">
+                                                                        1199                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1217.html">
+                                                                        1217                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1289.html">
+                                                                        1289                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1290.html">
+                                                                        1290                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1291.html">
+                                                                        1291                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1292.html">
+                                                                        1292                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1293.html">
+                                                                        1293                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1294.html">
+                                                                        1294                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1295.html">
+                                                                        1295                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1296.html">
+                                                                        1296                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1310.html">
+                                                                        1310                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1313.html">
+                                                                        1313                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1314.html">
+                                                                        1314                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1316.html">
+                                                                        1316                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1323.html">
+                                                                        1323                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1324.html">
+                                                                        1324                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1325.html">
+                                                                        1325                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1326.html">
+                                                                        1326                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1329.html">
+                                                                        1329                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1331.html">
+                                                                        1331                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1332.html">
+                                                                        1332                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1333.html">
+                                                                        1333                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1338.html">
+                                                                        1338                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1339.html">
+                                                                        1339                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1340.html">
+                                                                        1340                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1341.html">
+                                                                        1341                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1342.html">
+                                                                        1342                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1347.html">
+                                                                        1347                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1348.html">
+                                                                        1348                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1349.html">
+                                                                        1349                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1355.html">
+                                                                        1355                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1357.html">
+                                                                        1357                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1359.html">
+                                                                        1359                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1365.html">
+                                                                        1365                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1366.html">
+                                                                        1366                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1368.html">
+                                                                        1368                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1369.html">
+                                                                        1369                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1380.html">
+                                                                        1380                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1382.html">
+                                                                        1382                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1383.html">
+                                                                        1383                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1384.html">
+                                                                        1384                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1385.html">
+                                                                        1385                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1387.html">
+                                                                        1387                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1388.html">
+                                                                        1388                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1389.html">
+                                                                        1389                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1390.html">
+                                                                        1390                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1397.html">
+                                                                        1397                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1398.html">
+                                                                        1398                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1399.html">
+                                                                        1399                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1400.html">
+                                                                        1400                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1406.html">
+                                                                        1406                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1407.html">
+                                                                        1407                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1536.html">
+                                                                        1536                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1537.html">
+                                                                        1537                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1538.html">
+                                                                        1538                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1552.html">
+                                                                        1552                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1554.html">
+                                                                        1554                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1629.html">
+                                                                        1629                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1630.html">
+                                                                        1630                                                                    </a><a
+                                                                        href="/index.php/index/problem/detail/pno/1631.html">
+                                                                        1631                                                                    </a>                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="eight wide column">
+                                                <div class="ui grid">
+                                                    <div class="row">
+                                                        <div class="column">
+
+
+                                                            <h4 class="ui top attached block header">统计</h4>
+                                                            <div class="ui bottom attached segment">
+                                                                <div id="container" style="height: 700px;"></div>
+                                                                <div id="pie_chart_legend">
+                                                                    <ul style="list-style: none; padding-left: 20px; margin-top: 0; "
+                                                                        class="0-legend">
+                                                                        <!-- <li
+                                                                            style="font-size: 12px; width: 50%; display: inline-block; color: #666; ">
+                                                                            <span
+                                                                                style="width: 10px; height: 10px; display: inline-block; border-radius: 50%; margin-right: 5px; background-color: #66dd66; "></span>Accepted
+                                                                        </li>
+                                                                        <li
+                                                                            style="font-size: 12px; width: 50%; display: inline-block; color: #666; ">
+                                                                            <span
+                                                                                style="width: 10px; height: 10px; display: inline-block; border-radius: 50%; margin-right: 5px; background-color: #ff6384; "></span>Wrong
+                                                                            Answer</li>
+                                                                        <li
+                                                                            style="font-size: 12px; width: 50%; display: inline-block; color: #666; ">
+                                                                            <span
+                                                                                style="width: 10px; height: 10px; display: inline-block; border-radius: 50%; margin-right: 5px; background-color: darkorchid; "></span>Runtime
+                                                                            Error</li>
+                                                                        <li
+                                                                            style="font-size: 12px; width: 50%; display: inline-block; color: #666; ">
+                                                                            <span
+                                                                                style="width: 10px; height: 10px; display: inline-block; border-radius: 50%; margin-right: 5px; background-color: #ffce56; "></span>Time
+                                                                            Limit Exceeded</li>
+                                                                        <li
+                                                                            style="font-size: 12px; width: 50%; display: inline-block; color: #666; ">
+                                                                            <span
+                                                                                style="width: 10px; height: 10px; display: inline-block; border-radius: 50%; margin-right: 5px; background-color: #00b5ad; "></span>Memory
+                                                                            Limit Exceeded</li>
+                                                                        <li
+                                                                            style="font-size: 12px; width: 50%; display: inline-block; color: #666; ">
+                                                                            <span
+                                                                                style="width: 10px; height: 10px; display: inline-block; border-radius: 50%; margin-right: 5px; background-color: #35a0e8; "></span>Compile
+                                                                            Error</li> -->
+                                                                    </ul>
+                                                                </div>
+                                                                <!-- <div style="width: 260px; height: 260px; margin-left: 33.5px; "><iframe class="chartjs-hidden-iframe" tabindex="-1" style="display: block; overflow: hidden; border: 0px; margin: 0px; top: 0px; left: 0px; bottom: 0px; right: 0px; height: 100%; width: 100%; position: absolute; pointer-events: none; z-index: -1;" src="./hehe - 用户 - SYZOJ_files/saved_resource.html"></iframe><canvas style="width: 260px; display: block; height: 260px;" id="pie_chart" width="260" height="260"></canvas></div> -->
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <!-- <div class="row">
+                                <div class="column">
+                                    <h4 class="ui top attached block header">帖子</h4>
+                                    <div class="ui bottom attached segment">
+                                                                  
+                                        <table class="ui very basic table">
+                                            <thead>
+                                                <tr>
+                                                    <th>标题</th>
+                                                    <th>时间</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                
+                                                <tr>
+                                                                                          <td><a href="https://syzoj.com/article/79">没看懂题。。。</a></td>
+                                                    <td>2016-11-18 21:41:09</td>
+                                                </tr>
+                                                
+                                            </tbody>
+                                        </table>
+                                                                  
+                                    </div>
+                                </div>
+                            </div> -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="ui vertical footer segment">
+        <div class="ui center aligned container">
+          <span style="color: #999;">YOJ Powered by <a href="#" target="_blank">YOJ</a>.</span>
+          <span style="color: #999;">友情链接：
+            <a href="http://202.112.113.190:8080" target="_blank">YOJ旧版 </a>;
+            <!-- <a href="http://obe.ruc.edu.cn" target="_blank">Unicourse </a>; -->
+            <a href="https://syzoj.org/" target="_blank">SYZOJ </a>;
+            <a href="http://obe.ruc.edu.cn" target="_blank">OBE </a>
+            
+          </span>
+        </div>
+      </div>
+
+      
+
+
+        <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/echarts/dist/echarts.min.js"></script>
+        <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/echarts-gl/dist/echarts-gl.min.js"></script>
+        <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/echarts-stat/dist/ecStat.min.js"></script>
+        <script type="text/javascript"
+            src="https://cdn.jsdelivr.net/npm/echarts/dist/extension/dataTool.min.js"></script>
+
+
+        <script>
+            $.post("/index.php/index/user/getPieInfo.html", { uid: $("#uidhelp").val() }, function (res) {
+                console.log(res)
+                if (1) {
+                    myres = {}
+                    for(var i = 0; i < res.length; i++){
+                        myres[res[i]['status']] =  res[i]['cnt']
+                    }
+                    var my_label_txts = ["Accepted", "Wrong Answer", "Runtime Error", "Time Limit Exceeded", "Memory Limit Exceeded", "Compile Error"]
+                    var my_data_0 = []
+                    var colors= ['#228b22', '#ff0000', '#9932cc', '#f4a460', '#4a3727', '#4183c4']
+                    var my_color = []
+                    for(var j = 0; j < my_label_txts.length; j++){
+                        if(myres.hasOwnProperty(my_label_txts[j])){
+                            my_data_0.push(myres[my_label_txts[j]])
+                            my_color.push(colors[j])
+                        }else{
+                            my_data_0.push(0)
+                        }
+                    }
+
+                    // console.log(res.info)
+                    // var label_txts = []
+                    // var my_data =  []
+                    // for(var i = 0; i < res.length; i++){
+                    //     label_txts.push(res[i]['status'])
+                    //     my_data.push(res[i]['cnt'])
+                    // }
+
+                    // res = { dis: my_data }
+                    res = {dis: my_data_0}
+                    var dom = document.getElementById("container");
+                    var myChart = echarts.init(dom);
+                    var app = {};
+                    option = null;
+                    var mydata = []
+                    // var label_txts = ["Accepted", "Wrong Answer", "Runtime Error", "Time Limit Exceeded", "Memory Limit Exceeded", "Compile Error"]
+                    var label_txts = my_label_txts
+                    var new_label_txts = []
+                    for (var i = 0; i < res.dis.length; i++) {
+                        if (res.dis[i] != 0) {
+                            mydata.push({ name: label_txts[i], value: res.dis[i] })
+                            new_label_txts.push(label_txts[i])
+                        }
+                    }
+                    var mydata0 = { seriesData: mydata, legendData: new_label_txts }
+                    data = mydata0
+                    console.log(data)
+                    option = {
+                        title: {
+                            x: 'center'
+                        },
+                        tooltip: {
+                            trigger: 'item',
+                            formatter: "{a} <br/>{b} : {c} ({d}%)"
+                        },
+                        legend: {
+                            type: 'scroll',
+                            orient: 'vertical',
+                            bottom: 40,
+                            data: data.legendData,
+
+                            selected: data.selected
+                        },
+                        series: [
+                            {
+                                name: '提交记录',
+                                type: 'pie',
+                                radius: '75%',
+                                center: ['50%', '30%'],
+                                data: data.seriesData,
+                                itemStyle: {
+                                    emphasis: {
+                                        shadowBlur: 10,
+                                        shadowOffsetX: 0,
+                                        shadowColor: 'rgba(0, 0, 0, 0.5)'
+                                    }
+                                },
+                                label: {            //饼图图形上的文本标签
+                                    normal: {
+                                        show: true,
+                                        position: 'inner', //标签的位置
+                                        textStyle: {
+                                            fontWeight: 300,
+                                            fontSize: 12    //文字的字体大小
+                                        },
+                                        formatter: ' {d}%'
+                                    }
+                                },
+                            }
+                        ],
+                        color: my_color
+                    };
+                    ;
+                    if (option && typeof option === "object") {
+                        myChart.setOption(option, true);
+                    }
+                    // config2.data.datasets[0].data = res.dis;
+                    // window.myLine = new Chart(ctx2, config2);
+
+                }
+            })
+
+        </script>
+    </div>
+
+</body>
+
+</html>
