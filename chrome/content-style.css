@@ -1,0 +1,110 @@
+.yoj-status-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 12px 0;
+  padding: 12px 14px;
+  border: 1px solid #d9e5f2;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #f7fbff 0%, #eef6ff 100%);
+  color: #1f3d5a;
+  box-shadow: 0 6px 20px rgba(44, 84, 126, 0.08);
+}
+
+.yoj-status-toolbar__text {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.yoj-status-toolbar__meta {
+  color: #5d748b;
+}
+
+.yoj-status-toolbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.yoj-status-button {
+  border: 1px solid #2f6fab;
+  border-radius: 8px;
+  padding: 7px 12px;
+  background: #2f6fab;
+  color: #fff;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.yoj-status-button[disabled] {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.yoj-status-badges {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-left: 10px;
+  vertical-align: middle;
+}
+
+.yoj-status-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  line-height: 22px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.yoj-status-badge--accepted {
+  background: #e8f7ee;
+  color: #18794e;
+  border: 1px solid #b8e0c9;
+}
+
+.yoj-status-badge--attempted {
+  background: #fff5e8;
+  color: #a15c07;
+  border: 1px solid #f2d2a3;
+}
+
+.yoj-status-badge--detail {
+  background: #f3f5f7;
+  color: #51606f;
+  border: 1px solid #dbe1e6;
+}
+
+.yoj-status-badge--score {
+  background: #edf4ff;
+  color: #205493;
+  border: 1px solid #c6daf8;
+}
+
+.yoj-row--accepted td {
+  background-color: rgba(58, 155, 91, 0.05);
+}
+
+.yoj-row--attempted td {
+  background-color: rgba(224, 145, 54, 0.05);
+}
+
+.yoj-status-toolbar__warning {
+  color: #9f580a;
+}
+
+@media (max-width: 900px) {
+  .yoj-status-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .yoj-status-toolbar__actions {
+    justify-content: flex-end;
+  }
+}

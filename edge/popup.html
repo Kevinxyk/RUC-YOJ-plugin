@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>YOJ 状态助手 (Edge)</title>
+  <style>
+    body {
+      margin: 0;
+      width: 300px;
+      padding: 16px;
+      font: 13px/1.5 "Microsoft YaHei", sans-serif;
+      background: #f7fafc;
+      color: #1f2d3d;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 16px;
+    }
+
+    p {
+      margin: 0 0 8px;
+    }
+
+    .meta {
+      color: #5d6d7e;
+    }
+
+    .actions {
+      margin-top: 14px;
+      display: flex;
+      gap: 8px;
+    }
+
+    button {
+      border: 1px solid #2f6fab;
+      border-radius: 8px;
+      padding: 8px 12px;
+      background: #2f6fab;
+      color: #fff;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    button[disabled] {
+      cursor: wait;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+<body>
+  <h1>YOJ 状态助手 (Edge)</h1>
+  <p id="status">正在检测当前页面…</p>
+  <p id="meta" class="meta"></p>
+  <div class="actions">
+    <button id="refresh" type="button">刷新当前页状态</button>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
